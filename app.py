@@ -3,6 +3,7 @@ import sqlite3
 import os
 
 app = Flask(__name__)
+DB_PATH=os.path.join(os.path.dirname(__file__),"bank.db")
 def init_db():
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
