@@ -3,6 +3,20 @@ import sqlite3
 import os
 
 app = Flask(__name__)
+def init_db():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS customers (
+            account_number INTEGER PRIMARY KEY,
+            name TEXT NOT NULL,
+            balance REAL DEFAULT 0
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+init_db()
 
 # Connect to existing database
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bank.db")
